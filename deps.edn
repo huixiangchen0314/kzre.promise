@@ -11,7 +11,7 @@
   :build
   {:paths ["build"]
    :deps
-   {top.kzre/clj-build-template {:mvn/version "0.1.0"}}
+   {io.github.huixiangchen0314/clj-build-template {:git/sha "8c9fe90aff4d4ec5475c3070e06f99db4c0e5d5c"}}
    :ns-default build}
 
   :deploy

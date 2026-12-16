@@ -1,0 +1,52 @@
+name: Deploy to Clojars
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"   # 正式版：v0.1.0、v1.2.3 等
+      - "v[0-9]+.[0-9]+.[0-9]+-*"  # 预发布：v0.1.0-alpha1 等
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # deps-deploy/版本推导需要完整 tag 历史
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Clojure CLI
+        uses: DeLaGuardo/setup-clojure@12.1
+        with:
+          cli: latest
+
+      - name: Print version
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/v}"
+          else
+            VERSION="0.1.0-SNAPSHOT"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Deploying version: ${VERSION}"
+
+      - name: Build jar
+        run: clojure -T:build jar
+        env:
+          BUILD_VERSION: ${{ steps.ver.outputs.version }}
+
+      - name: Deploy to Clojars
+        run: clojure -X:deploy
+        env:
+          CLOJARS_USERNAME: ${{ secrets.CLOJARS_USERNAME }}
+          CLOJARS_PASSWORD: ${{ secrets.CLOJARS_PASSWORD }}
