@@ -3,7 +3,7 @@
 
     内部包装 CompletableFuture 用于线程安全和执行器调度，
     对外暴露函数式 API，避免 reify。
-    适合用户简单的异步任务场景。
+    适合简单的异步任务场景。
 
     三类操作：
       1. 构造：promise / resolved / rejected / async

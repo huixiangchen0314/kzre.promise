@@ -5,8 +5,11 @@ all: jar install
 clean:
 	clj -T:build clean
 
-jar: clean
+jar:
 	clj -T:build jar
+
+test:
+	clojure -M:test
 
 install: jar
 	clj -T:build install

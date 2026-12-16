@@ -40,6 +40,9 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Deploying version: ${VERSION}"
 
+      - name: Run tests
+        run: clojure -M:test
+
       - name: Build jar
         run: clojure -T:build jar
         env:

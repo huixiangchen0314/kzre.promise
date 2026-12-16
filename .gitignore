@@ -17,3 +17,5 @@ lib/
 out/
 
 .nrepl-port
+
+pom.xml
