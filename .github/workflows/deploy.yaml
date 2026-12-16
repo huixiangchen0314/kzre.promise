@@ -3,8 +3,7 @@ name: Deploy to Clojars
 on:
   push:
     tags:
-      - "v[0-9]+.[0-9]+.[0-9]+*"   # 正式版：v0.1.0、v1.2.3 等
-      - "v[0-9]+.[0-9]+.[0-9]+-*"  # 预发布：v0.1.0-alpha1 等
+      - "v*"
 
 permissions:
   contents: read
@@ -12,33 +11,42 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # 若用 Environment secrets，取消下一行注释并把 production 换成你的环境名
+    # environment: production
     steps:
-      - name: Checkout (full history)
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # deps-deploy/版本推导需要完整 tag 历史
+          fetch-depth: 0
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Setup Clojure CLI
-        uses: DeLaGuardo/setup-clojure@12.1
+      - uses: DeLaGuardo/setup-clojure@12.1
         with:
           cli: latest
 
       - name: Print version
         id: ver
         run: |
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            VERSION="${GITHUB_REF#refs/tags/v}"
-          else
-            VERSION="0.1.0-SNAPSHOT"
+          VERSION="${GITHUB_REF#refs/tags/v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$ ]]; then
+            echo "::error::tag 格式不合法：$VERSION"
+            exit 1
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "Deploying version: ${VERSION}"
+
+      - name: Check secrets
+        env:
+          U: ${{ secrets.CLOJARS_USERNAME }}
+          P: ${{ secrets.CLOJARS_PASSWORD }}
+        run: |
+          if [ -z "$U" ] || [ -z "$P" ]; then
+            echo "::error::CLOJARS_* secrets 为空"
+            exit 1
+          fi
+          echo "username=$U, password_length=${#P}"
 
       - name: Run tests
         run: clojure -M:test
