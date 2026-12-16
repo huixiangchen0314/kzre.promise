@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <packaging>jar</packaging>
+  <groupId>top.kzre</groupId>
+  <artifactId>kzre.promise</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <name>kzre.promise</name>
+  <dependencies>
+    <dependency>
+      <groupId>org.clojure</groupId>
+      <artifactId>clojure</artifactId>
+      <version>1.11.1</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <sourceDirectory>src</sourceDirectory>
+  </build>
+  <repositories>
+    <repository>
+      <id>clojars</id>
+      <url>https://repo.clojars.org/</url>
+    </repository>
+  </repositories>
+  <scm>
+    <connection>scm:git:git://github.com/https://github.comhuixiangchen0314/kzre.promise.git</connection>
+    <developerConnection>scm:git:git://github.com/https://github.comhuixiangchen0314/kzre.promise.git</developerConnection>
+    <tag>v0.1.0-SNAPSHOT</tag>
+    <url>https://github.com/https://github.comhuixiangchen0314/kzre.promise</url>
+  </scm>
+  <description>kzre-clj-build-template</description>
+  <url>https://github.com/https://github.comhuixiangchen0314/kzre.promise</url>
+  <licenses>
+    <license>
+      <name>Eclipse Public License 1.0</name>
+      <url>https://opensource.org/license/epl-1-0/</url>
+    </license>
+  </licenses>
+
+</project>
