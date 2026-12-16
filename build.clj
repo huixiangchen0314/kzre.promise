@@ -4,7 +4,7 @@
 
 (def params {:template (tpl/create-template)
              :artifact "kzre.promise"
-             :version "0.1.0-SNAPSHOT"
+             :version "0.1.1"
              :licenses
              [[:license
                [:name "Eclipse Public License 1.0"]

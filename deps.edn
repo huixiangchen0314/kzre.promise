@@ -20,5 +20,5 @@
   {:replace-deps {slipset/deps-deploy {:mvn/version "0.2.5"}}
    :exec-fn deps-deploy.deps-deploy/deploy
    :exec-args {:installer :remote
-               :artifact "target/kzre.promise-0.1.0-SNAPSHOT.jar"}}
+               :artifact "target/kzre.promise-0.1.1.jar"}}
   }}
