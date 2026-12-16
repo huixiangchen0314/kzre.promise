@@ -13,7 +13,7 @@
   {:paths ["build"]
    :deps
    {io.github.huixiangchen0314/clj-build-template
-    {:git/sha "546b943ba8f0fbef7684ded2638d8b744d495736"}}
+    {:git/sha "7b4925bd4cf6c21d3014aa6366aa99d29206f7c2"}}
    :ns-default build}
 
   :deploy

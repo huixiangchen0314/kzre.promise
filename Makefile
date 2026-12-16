@@ -1,6 +1,6 @@
 .PHONY: clean compile test jar uberjar repl
 
-all: jar install
+all: clean jar install
 
 clean:
 	clj -T:build clean
